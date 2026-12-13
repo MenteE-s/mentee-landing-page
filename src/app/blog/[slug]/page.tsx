@@ -3,7 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { posts } from "../posts";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  blogPostingSchema,
+  breadcrumbSchema,
+  webPageSchema,
+} from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
+import { posts, sortedPosts } from "../posts";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -13,29 +20,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
   if (!post) return {};
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.excerpt,
+    path: `/blog/${post.slug}`,
     keywords: post.keywords,
-    authors: [{ name: post.author, url: post.authorLink }],
-    alternates: { canonical: `https://menteeai.org/blog/${post.slug}` },
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      url: `https://menteeai.org/blog/${post.slug}`,
-      type: "article",
-      publishedTime: post.date,
-      authors: [post.author],
-      tags: post.tags,
-      images: [{ url: "/MenteE.png", width: 1200, height: 630, alt: post.title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
-      images: ["/MenteE.png"],
-    },
-  };
+    type: "article",
+    publishedTime: `${post.date}T00:00:00.000Z`,
+    authors: [post.author],
+    tags: post.tags,
+  });
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -43,30 +37,45 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  const idx = posts.findIndex((p) => p.slug === slug);
-  const prev = idx > 0 ? posts[idx - 1] : null;
-  const next = idx < posts.length - 1 ? posts[idx + 1] : null;
+  const idx = sortedPosts.findIndex((p) => p.slug === slug);
+  const prev = idx > 0 ? sortedPosts[idx - 1] : null;
+  const next = idx < sortedPosts.length - 1 ? sortedPosts[idx + 1] : null;
+  const path = `/blog/${post.slug}`;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
+  const article = blogPostingSchema({
+    path,
+    title: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    author: { "@type": "Person", name: post.author, url: post.authorLink },
-    publisher: { "@type": "Organization", name: "MenteE AI", url: "https://menteeai.org", logo: { "@type": "ImageObject", url: "https://menteeai.org/MenteE.png" } },
-    mainEntityOfPage: `https://menteeai.org/blog/${post.slug}`,
-    keywords: post.keywords.join(", "),
-    isPartOf: { "@type": "Blog", name: "MenteE AI Blog" },
-  };
+    authorName: post.author,
+    authorUrl: post.authorLink,
+    keywords: post.keywords,
+    articleSection: post.coverLabel,
+  });
 
   const related = posts.filter((p) => p.slug !== post.slug && p.tags.some((t) => post.tags.includes(t))).slice(0, 2);
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd
+        data={[
+          webPageSchema({
+            path,
+            title: post.title,
+            description: post.excerpt,
+            type: "TechArticle",
+            aboutId: String(article["@id"]),
+          }),
+          article,
+          breadcrumbSchema(path, [
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: post.coverLabel, path },
+          ]),
+        ]}
+      />
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Breadcrumb */}
         <nav className="mx-auto max-w-3xl px-6 pt-8 text-xs text-neutral-500">
           <Link href="/" className="hover:text-black">
@@ -84,7 +93,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="rounded-full bg-neutral-900 px-2.5 py-1 font-medium text-white">{post.coverLabel}</span>
             <span className="text-neutral-500">
-              {new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })} · {post.readTime}
+              <time dateTime={post.date}>
+                {new Date(`${post.date}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+              </time>{" "}
+              · {post.readTime}
             </span>
             <span className="text-neutral-400">·</span>
             <a href={post.authorLink} target="_blank" rel="noopener noreferrer" className="font-medium text-neutral-700 hover:text-black">
@@ -146,8 +158,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </a>
               </>
             )}{" "}
-            · <a href="/research" className="underline underline-offset-4">Technical Report</a> ·{" "}
-            <a href="/embed-models" className="underline underline-offset-4">Model Card</a>
+            · <Link href="/research" className="underline underline-offset-4">Technical Report</Link> ·{" "}
+            <Link href="/embed-models" className="underline underline-offset-4">Model Card</Link>
           </div>
 
           {/* Related */}

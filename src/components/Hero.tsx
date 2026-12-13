@@ -22,17 +22,12 @@ export function Hero() {
             const normalizedDist = dist / MIDDLE;
 
             return (
-              <motion.span
+              <span
                 key={i}
-                className="h-full flex-1 bg-neutral-900"
-                style={{ transformOrigin: "center" }}
-                initial={{ scaleX: 0.7, opacity: 0 }}
-                animate={{ scaleX: 0.7, opacity: [0, 1, 1, 0] }}
-                transition={{
-                  duration: 3,
-                  delay: normalizedDist * 0.5,
-                  ease: "easeInOut",
-                  times: [0, 0.15, 0.6, 1],
+                className="hero-bar h-full flex-1 bg-neutral-900"
+                style={{
+                  transformOrigin: "center",
+                  animationDelay: `${normalizedDist * 0.5}s`,
                 }}
               />
             );
@@ -41,10 +36,10 @@ export function Hero() {
       )}
 
       <div className="relative flex min-h-[50vh] flex-col items-center justify-center overflow-hidden px-2">
-        <h1
-          aria-label={WORD}
-          className="relative flex text-[3.25rem] font-black leading-none tracking-tight text-neutral-900 sm:text-8xl md:text-[10rem] lg:text-[12rem]"
-        >
+        <h1 className="relative flex text-[3.25rem] font-black leading-none tracking-tight text-neutral-900 sm:text-8xl md:text-[10rem] lg:text-[12rem]">
+          <span className="sr-only">
+            MenteE AI: research and technology for humanity
+          </span>
           {WORD.split("").map((ch, i) => (
             <motion.span
               key={i}
@@ -53,8 +48,8 @@ export function Hero() {
               initial={reduce ? false : { opacity: 0, scale: 1.5 }}
               animate={reduce ? undefined : { opacity: 1, scale: 1 }}
               transition={{
-                duration: 0.7,
-                delay: reduce ? 0 : 1.8 + i * 0.08,
+                duration: 0.55,
+                delay: reduce ? 0 : 0.1 + i * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
@@ -81,13 +76,13 @@ export function Hero() {
             }
             transition={{
               pathLength: {
-                duration: 1.4,
-                delay: 3.0,
+                duration: 1.1,
+                delay: 0.5,
                 ease: [0.22, 1, 0.36, 1],
               },
               fillOpacity: {
-                duration: 0.4,
-                delay: 4.2,
+                duration: 0.35,
+                delay: 1.4,
                 ease: "easeIn",
               },
             }}
@@ -98,10 +93,10 @@ export function Hero() {
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 12 }}
         animate={reduce ? undefined : { opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 3.5, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.6, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="relative mx-auto mt-10 max-w-xl px-2 text-center"
       >
-        <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-400">
+        <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
           Research for humanity
         </p>
         <p className="mt-4 text-balance text-lg font-medium leading-snug tracking-tight text-neutral-900 sm:text-2xl">
@@ -127,8 +122,8 @@ export function Hero() {
       <motion.div
         initial={reduce ? false : { opacity: 0 }}
         animate={reduce ? undefined : { opacity: 1 }}
-        transition={{ delay: 3.9, duration: 0.6 }}
-        className="absolute bottom-10 right-6 flex items-center gap-2 text-[12px] font-medium text-neutral-400"
+        transition={{ delay: 0.8, duration: 0.5 }}
+        className="absolute bottom-10 right-6 flex items-center gap-2 text-[12px] font-medium text-neutral-500"
       >
         <span>Scroll</span>
         <motion.svg

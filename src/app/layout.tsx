@@ -1,9 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { CursorTrail } from "@/components/CursorTrail";
-import { JsonLd } from "@/components/JsonLd";
+import { SiteJsonLd } from "@/components/JsonLd";
+import {
+  OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME_FULL,
+  SITE_TAGLINE,
+  SITE_URL,
+  X_HANDLE,
+} from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,19 +25,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://menteeai.org"),
+  metadataBase: new URL(SITE_URL),
   verification: {
     google: "7TPElgdSdBMXV0qeAJCsNfgK97mp1JS0BJlorG6nvD8",
   },
   title: {
-    default: "MenteE — Research for humanity",
-    template: "%s | MenteE",
+    default: `${SITE_NAME_FULL} — ${SITE_TAGLINE}`,
+    template: `%s | ${SITE_NAME_FULL}`,
   },
-  description:
-    "MenteE is an umbrella for research aimed at humanity: open multilingual embeddings, autonomous software engineering, applied learning systems. Apache 2.0, honest benchmarks, failures published.",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME_FULL,
   keywords: [
     "MenteE",
+    "MenteE AI",
     "menteeai.org",
+    "AI research company",
+    "AI research and technology company",
     "research organization",
     "open research",
     "applied research",
@@ -40,36 +51,51 @@ export const metadata: Metadata = {
     "Urdu NLP",
     "text embeddings",
     "knowledge distillation",
+    "adaptive computation",
+    "autonomous software engineering",
     "Syed Syab Ahmad",
     "syab.tech",
   ],
-  authors: [{ name: "MenteE", url: "https://menteeai.org" }],
-  creator: "MenteE",
-  publisher: "MenteE",
+  authors: [{ name: SITE_NAME_FULL, url: SITE_URL }],
+  creator: SITE_NAME_FULL,
+  publisher: SITE_NAME_FULL,
+  category: "technology",
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  alternates: {
+    types: { "application/rss+xml": "/feed.xml" },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://menteeai.org",
-    siteName: "MenteE",
-    title: "MenteE — Research for humanity",
-    description:
-      "MenteE is an umbrella for research aimed at humanity. We take on fields where the answer is not settled, build the smallest thing that can be checked, and publish the method, the numbers and the failures.",
-    images: [{ url: "/MenteE.png", width: 1200, height: 630, alt: "MenteE" }],
+    url: SITE_URL,
+    siteName: SITE_NAME_FULL,
+    title: `${SITE_NAME_FULL} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MenteE — Research for humanity",
-    description:
-      "An umbrella for research aimed at humanity: open multilingual embedding research, autonomous software engineering, applied learning systems. Apache 2.0, honest benchmarks.",
-    images: ["/MenteE.png"],
-    creator: "@menteeaiorg",
+    site: X_HANDLE,
+    creator: X_HANDLE,
+    title: `${SITE_NAME_FULL} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
-  alternates: { canonical: "https://menteeai.org" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -80,10 +106,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <Script
-          async
           src="https://www.googletagmanager.com/gtag/js?id=G-PC622GPGMP"
+          strategy="afterInteractive"
         />
-        <Script id="google-analytics">
+        <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -91,9 +117,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             gtag('config', 'G-PC622GPGMP');
           `}
         </Script>
-        <JsonLd />
+        <SiteJsonLd />
       </head>
       <body className="min-h-full flex flex-col bg-white text-neutral-900">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        >
+          Skip to content
+        </a>
         <ScrollToTop />
         <CursorTrail />
         {children}

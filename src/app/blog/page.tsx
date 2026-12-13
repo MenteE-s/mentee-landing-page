@@ -4,12 +4,23 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { BlogUmbrella } from "@/components/BlogUmbrella";
-import { posts } from "./posts";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  blogSchema,
+  breadcrumbSchema,
+  webPageSchema,
+} from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
+import { sortedPosts as posts } from "./posts";
 
-export const metadata: Metadata = {
-  title: "Blog — MenteE AI",
-  description:
-    "Insights from MenteE AI: adaptive computation and test-time compute research, coding-agent models, product updates behind mentee-embed and RecruAI, and notes on building AI for Arabic, English and Urdu — from the team at menteeai.org.",
+const BLOG_TITLE = "Blog: AI Research Notes & Product Updates";
+const BLOG_DESCRIPTION =
+  "Research notes, product updates and founder insights from MenteE AI: multilingual embeddings, adaptive computation, coding agents, and building AI for Arabic, English and Urdu.";
+
+export const metadata: Metadata = pageMetadata({
+  title: BLOG_TITLE,
+  description: BLOG_DESCRIPTION,
+  path: "/blog",
   keywords: [
     "MenteE AI blog",
     "menteeai.org",
@@ -25,20 +36,35 @@ export const metadata: Metadata = {
     "LoRA fine-tuning",
     "AI products",
   ],
-  alternates: { canonical: "https://menteeai.org/blog" },
-  openGraph: {
-    title: "MenteE AI Blog",
-    description: "Product updates, research and founder notes from MenteE AI.",
-    url: "https://menteeai.org/blog",
-    type: "website",
-  },
-};
+});
 
 export default function BlogPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: "/blog",
+            title: BLOG_TITLE,
+            description: BLOG_DESCRIPTION,
+            type: "CollectionPage",
+          }),
+          breadcrumbSchema("/blog", [
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+          ]),
+          blogSchema(
+            posts.map((post) => ({
+              title: post.title,
+              path: `/blog/${post.slug}`,
+              datePublished: post.date,
+              description: post.excerpt,
+            })),
+          ),
+        ]}
+      />
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto max-w-6xl px-6 pb-8 pt-20 md:pt-28">
           <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
             <Reveal>
@@ -49,13 +75,13 @@ export default function BlogPage() {
               <p className="mt-4 max-w-2xl text-neutral-600">
                 Product updates, research notes and building in public — from the{" "}
                 <strong>MenteE AI</strong> team. Read the{" "}
-                <a href="/research" className="underline underline-offset-4">
+                <Link href="/research" className="underline underline-offset-4">
                   technical report
-                </a>{" "}
+                </Link>{" "}
                 and{" "}
-                <a href="/embed-models" className="underline underline-offset-4">
+                <Link href="/embed-models" className="underline underline-offset-4">
                   model card
-                </a>{" "}
+                </Link>{" "}
                 for mentee-embed-v1.
               </p>
             </Reveal>
@@ -83,7 +109,10 @@ export default function BlogPage() {
                       <div className="flex items-center gap-2 text-xs">
                         <span className="rounded-full bg-neutral-900 px-2.5 py-1 font-medium text-white">Featured</span>
                         <span className="text-neutral-500">
-                          {new Date(featured.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })} · {featured.readTime}
+                          <time dateTime={featured.date}>
+                            {new Date(`${featured.date}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+                          </time>{" "}
+                          · {featured.readTime}
                         </span>
                       </div>
                       <h2 className="mt-4 text-2xl font-semibold leading-tight text-neutral-900 group-hover:underline underline-offset-4 sm:text-3xl">
@@ -102,8 +131,8 @@ export default function BlogPage() {
                       </span>
                     </div>
                     <div className="hidden bg-neutral-50 p-8 md:col-span-2 md:flex md:flex-col md:justify-center">
-                      <p className="text-sm font-medium text-neutral-900">Published Research</p>
-                      <p className="mt-2 text-sm text-neutral-600">mentee-embed-v1 preprint — Zenodo DOI 10.5281/zenodo.22087139</p>
+                      <p className="text-sm font-medium text-neutral-900">{featured.coverLabel}</p>
+                      <p className="mt-2 text-sm text-neutral-600">{featured.tags.join(" · ")}</p>
                       <div className="mt-4 h-px bg-neutral-200" />
                       <p className="mt-4 text-xs uppercase tracking-wide text-neutral-500">By {featured.author}</p>
                     </div>
@@ -125,7 +154,12 @@ export default function BlogPage() {
                       >
                         <div className="flex items-center gap-2 text-xs">
                           <span className="rounded-full bg-neutral-900 px-2.5 py-1 font-medium text-white">{p.coverLabel}</span>
-                          <span className="text-neutral-500">{new Date(p.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })} · {p.readTime}</span>
+                          <span className="text-neutral-500">
+                            <time dateTime={p.date}>
+                              {new Date(`${p.date}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })}
+                            </time>{" "}
+                            · {p.readTime}
+                          </span>
                         </div>
                         <h2 className="mt-4 line-clamp-3 text-lg font-semibold leading-snug text-neutral-900 group-hover:underline underline-offset-4">
                           {p.title}

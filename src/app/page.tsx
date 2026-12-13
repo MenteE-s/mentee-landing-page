@@ -12,43 +12,48 @@ import { FAQ } from "@/components/FAQ";
 import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
 import { NotificationBubble } from "@/components/NotificationBubble";
+import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { JsonLd } from "@/components/JsonLd";
+import { faqPageSchema, webPageSchema } from "@/lib/schema";
+import { faqs } from "@/lib/faqs";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
-import { posts } from "./blog/posts";
+import { sortedPosts } from "./blog/posts";
 
-export const metadata: Metadata = {
-  title: "MenteE — Research for humanity",
-  description:
-    "MenteE is an umbrella for research aimed at humanity: open multilingual embeddings, autonomous software engineering, applied learning systems. Apache 2.0, honest benchmarks, failures published.",
+const HOME_TITLE = "MenteE AI — Research for humanity";
+const HOME_DESCRIPTION =
+  "MenteE AI is a research and technology company building open multilingual embeddings, autonomous coding agents, and applied AI systems for humanity.";
+
+export const metadata: Metadata = pageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: "/",
+  absoluteTitle: true,
   keywords: [
-    "MenteE", "menteeai.org", "research organization", "open research",
-    "applied research", "mentee-embed", "mentee-embed-v4",
-    "Arabic NLP", "Urdu NLP", "multilingual embeddings", "reproducible",
-    "Think While You Speak", "adaptive cognitive processing",
-    "adaptive computation", "routing",
-    "Syed Syab Ahmad", "syab.tech",
+    "MenteE", "MenteE AI", "menteeai.org", "AI research company",
+    "research organization", "open research", "applied research",
+    "mentee-embed", "multilingual embeddings", "Arabic NLP", "Urdu NLP",
+    "reproducible", "Think While You Speak", "adaptive computation",
+    "autonomous software engineering", "Syed Syab Ahmad", "syab.tech",
   ],
-  alternates: { canonical: "https://menteeai.org" },
-  openGraph: {
-    title: "MenteE — Research for humanity",
-    description:
-      "MenteE is an umbrella for research aimed at humanity. We take on fields where the answer is not settled, build the smallest thing that can be checked, and publish the method, the numbers and the failures.",
-    url: "https://menteeai.org",
-    images: [{ url: "/MenteE.png", width: 1200, height: 630, alt: "MenteE" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "MenteE — Research for humanity",
-    description:
-      "An umbrella for research aimed at humanity: open multilingual embedding research, autonomous software engineering, applied learning systems. Apache 2.0, honest benchmarks.",
-    images: ["/MenteE.png"],
-  },
-};
+});
 
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: "/",
+            title: HOME_TITLE,
+            description: HOME_DESCRIPTION,
+          }),
+          faqPageSchema("/", faqs),
+        ]}
+      />
       <Navbar />
-      <main className="flex-1">
+      <AnnouncementBar />
+      <main id="main-content" className="flex-1">
         <Hero />
         <Marquee />
         <Method />
@@ -71,7 +76,7 @@ export default function Home() {
             </Link>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {posts.slice(0, 3).map((p) => (
+            {sortedPosts.slice(0, 3).map((p) => (
               <Link key={p.slug} href={`/blog/${p.slug}`} className="group rounded-2xl border border-neutral-200 p-6 hover:border-neutral-900">
                 <div className="text-xs text-neutral-500">{p.coverLabel} · {p.readTime}</div>
                 <h3 className="mt-3 line-clamp-2 text-base font-semibold text-neutral-900 group-hover:underline underline-offset-4">{p.title}</h3>

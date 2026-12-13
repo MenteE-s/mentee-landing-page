@@ -6,7 +6,7 @@ const products = [
     label: "MenteE Embed",
     chapter: "Language",
     tag: null,
-    href: "/research",
+    href: "/research/mentee-embed-v4",
     hrefLabel: "Read the research",
     external: false,
     d: "Compact multilingual text embedding model — ~41M params, trained from scratch for Arabic, English, and Urdu retrieval, so search works in the languages a billion people actually use. 384-dim, Apache 2.0.",

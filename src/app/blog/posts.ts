@@ -196,7 +196,7 @@ export const posts: BlogPost[] = [
     content: `
       <p><strong>MenteE Code 3B</strong> is our coding-agent model: a fine-tune built to live in a terminal, investigate a repository, edit files, run tests, and report honestly. This post is the full v1 training report. It includes the run configuration, the measured loss and accuracy, the benchmark, and the part most teams would cut: the regression we found, the root cause we traced it to, and the v2 recipe designed to fix it.</p>
 
-      <h2>The thesis in one paragraph</h3></h2>
+      <h2>The thesis in one paragraph</h2>
       <p>A small mixture-of-experts model can behave like a model ten times its size on agentic coding. Qwen3-Coder-Next activates about 3B parameters per token and reports 70.6 on SWE-bench Verified, which demonstrates the pattern. The mechanisms that make it work split into two groups: the ones you inherit from a good base model (sparse knowledge storage, cheap long-context attention, native tool-call format) and the ones that can only come from your own data (execution-verified post-training and long-horizon recovery behavior). Our project is built around the second group. The dataset flywheel is the moat; the training script is a commodity.</p>
 
       <h2>The data: 53,567 verified trajectories</h2>
@@ -1350,3 +1350,6 @@ model.load_state_dict(payload["state_dict"])</code></pre>
     `,
   },
 ];
+
+/** Newest first. Use this for listings, feeds, sitemaps and prev/next navigation. */
+export const sortedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date));

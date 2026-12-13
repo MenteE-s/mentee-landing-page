@@ -36,6 +36,7 @@ function ChapterList({
         return (
           <button
             key={m.id}
+            type="button"
             onClick={() => {
               onModelChange(m.id);
               onNavigate?.();
@@ -80,9 +81,13 @@ function SectionList({
       {sections.map((s) => {
         const isActive = s.id === activeId;
         return (
-          <button
+          <a
             key={s.id}
-            onClick={() => onSelect(s.id)}
+            href={`#${s.id}`}
+            onClick={(event) => {
+              event.preventDefault();
+              onSelect(s.id);
+            }}
             aria-current={isActive ? "true" : undefined}
             className={`-ml-px block w-full border-l-2 py-1.5 pl-3 text-left text-[13px] leading-snug transition-colors duration-150 ${
               isActive
@@ -91,7 +96,7 @@ function SectionList({
             }`}
           >
             {s.label}
-          </button>
+          </a>
         );
       })}
     </div>
@@ -170,6 +175,9 @@ export function ResearchMobileHeader(props: Props) {
       <div className="sticky top-16 z-30 border-b border-neutral-200 bg-white/90 backdrop-blur-sm">
         <div className="flex items-center gap-3 px-4 py-2.5">
           <button
+            type="button"
+            aria-expanded={drawerOpen}
+            aria-controls="research-drawer"
             onClick={() => setDrawerOpen(true)}
             className="flex items-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-100"
           >
@@ -192,6 +200,7 @@ export function ResearchMobileHeader(props: Props) {
         {drawerOpen && (
           <>
             <motion.div
+              aria-hidden
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -200,6 +209,13 @@ export function ResearchMobileHeader(props: Props) {
               onClick={() => setDrawerOpen(false)}
             />
             <motion.div
+              id="research-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Research contents"
+              onKeyDown={(event) => {
+                if (event.key === "Escape") setDrawerOpen(false);
+              }}
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
@@ -211,6 +227,8 @@ export function ResearchMobileHeader(props: Props) {
                   Contents
                 </p>
                 <button
+                  type="button"
+                  aria-label="Close contents"
                   onClick={() => setDrawerOpen(false)}
                   className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700"
                 >

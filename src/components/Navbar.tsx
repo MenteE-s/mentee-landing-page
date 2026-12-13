@@ -8,17 +8,17 @@ import Link from "next/link";
 const products = [
   {
     label: "MenteE Embed",
-    href: "/research",
+    href: "/embed-models",
     desc: "41M-param multilingual embeddings, trained from scratch",
   },
   {
     label: "Think While You Speak",
-    href: "/research?model=acp",
+    href: "/research",
     desc: "A model that learns when to think, memory-gated deliberation",
   },
   {
     label: "MenteE Code 3B",
-    href: "/research?model=code3b",
+    href: "/research/mentee-code-3b",
     desc: "3B coding model trained on execution-verified agent trajectories",
   },
   {
@@ -72,6 +72,12 @@ export function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
       onMouseLeave={scheduleClose}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          setProductsOpen(false);
+          setMobileOpen(false);
+        }
+      }}
       className="sticky top-0 z-50 border-b border-neutral-200 bg-white/90 backdrop-blur-md"
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
@@ -94,6 +100,10 @@ export function Navbar() {
             <button
               type="button"
               aria-expanded={productsOpen}
+              aria-haspopup="true"
+              aria-controls="products-menu"
+              onClick={() => setProductsOpen((open) => !open)}
+              onFocus={openProducts}
               className="flex items-center gap-1 transition-colors hover:text-black"
             >
               Products
@@ -137,7 +147,9 @@ export function Navbar() {
 
         <button
           type="button"
-          aria-label="Menu"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
           onClick={() => setMobileOpen(!mobileOpen)}
           className="flex flex-col gap-1.5 md:hidden"
         >
@@ -159,6 +171,7 @@ export function Navbar() {
       <AnimatePresence>
         {productsOpen && (
           <motion.div
+            id="products-menu"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -229,6 +242,7 @@ export function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
+            id="mobile-menu"
             transition={{ duration: 0.25, ease: "easeInOut" }}
             className="overflow-hidden border-t border-neutral-100 md:hidden"
           >

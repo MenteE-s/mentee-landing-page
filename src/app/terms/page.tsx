@@ -2,18 +2,34 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Terms of Service — MenteE",
-  description:
-    "MenteE terms of service — the rules governing your use of our website and services.",
-};
+const TITLE = "Terms of Service";
+const DESCRIPTION =
+  "MenteE AI terms of service: the rules for using our website and services, intellectual property, disclaimers, and liability.";
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({ path: "/terms", title: TITLE, description: DESCRIPTION }),
+          breadcrumbSchema("/terms", [
+            { name: "Home", path: "/" },
+            { name: TITLE, path: "/terms" },
+          ]),
+        ]}
+      />
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto max-w-3xl px-6 pb-20 pt-20 md:pt-28">
           <Reveal>
             <p className="text-sm font-medium uppercase tracking-wide text-neutral-500">
@@ -185,10 +201,10 @@ export default function TermsPage() {
                 <p>
                   Questions about these Terms? Contact us at{" "}
                   <a
-                    href="mailto:support@menteeai.org"
+                    href="mailto:syab@menteeai.org"
                     className="font-medium text-neutral-900 underline underline-offset-4 hover:no-underline"
                   >
-                    support@menteeai.org
+                    syab@menteeai.org
                   </a>
                   .
                 </p>

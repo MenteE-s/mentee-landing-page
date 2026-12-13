@@ -3,12 +3,19 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "MenteE is an AI research and innovation company with a vision to make artificial intelligence useful for humanity.",
-};
+const ABOUT_TITLE = "About MenteE AI";
+const ABOUT_DESCRIPTION =
+  "MenteE AI is an AI research and innovation company with a vision to make artificial intelligence useful for humanity. Learn how we work and what we value.";
+
+export const metadata: Metadata = pageMetadata({
+  title: ABOUT_TITLE,
+  description: ABOUT_DESCRIPTION,
+  path: "/about",
+});
 
 const values = [
   {
@@ -32,8 +39,22 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: "/about",
+            title: ABOUT_TITLE,
+            description: ABOUT_DESCRIPTION,
+            type: "AboutPage",
+          }),
+          breadcrumbSchema("/about", [
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ]),
+        ]}
+      />
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto max-w-3xl px-6 pb-16 pt-20 md:pt-28">
           <Reveal>
             <p className="text-sm font-medium uppercase tracking-wide text-neutral-500">
@@ -84,10 +105,16 @@ export default function AboutPage() {
             <h2 className="text-2xl font-semibold tracking-tight text-neutral-900">
               See what we have built
             </h2>
-            <div className="mt-6 flex justify-center gap-4">
+            <div className="mt-6 flex flex-wrap justify-center gap-4">
+              <Link
+                href="/research"
+                className="rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white transition-transform hover:scale-105"
+              >
+                Read the research
+              </Link>
               <Link
                 href="/products"
-                className="rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white transition-transform hover:scale-105"
+                className="rounded-full border border-neutral-200 px-6 py-3 text-sm font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-black"
               >
                 Our work
               </Link>

@@ -5,9 +5,9 @@ import { Reveal } from "@/components/Reveal";
 
 const methods = [
   {
-    name: "cargo (recommended)",
+    name: "npm (recommended)",
     command: "npm i -g @menteeai/menteeswe",
-    note: "Requires Rust toolchain",
+    note: "Requires Node 20+",
   },
   {
     name: "go install",
@@ -32,16 +32,19 @@ const flags = [
 ];
 
 export function SWEInstall() {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
 
   const copy = (text: string) => {
     navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setCopied(text);
+    setTimeout(() => setCopied(null), 2000);
   };
 
   return (
     <section className="border-t border-neutral-200 py-20 sm:py-28">
+      <p className="sr-only" aria-live="polite">
+        {copied ? `${copied} copied to clipboard` : ""}
+      </p>
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <Reveal>
           <div className="mx-auto mb-10 flex max-w-2xl items-start gap-3 rounded-xl border border-green-300 bg-green-50 p-4 text-left shadow-sm">
@@ -99,10 +102,11 @@ export function SWEInstall() {
                       </code>
                     </div>
                     <button
+                      type="button"
                       onClick={() => copy(m.command)}
                       className="ml-4 rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-50"
                     >
-                      {copied ? "Copied!" : "Copy"}
+                      {copied === m.command ? "Copied!" : "Copy"}
                     </button>
                   </div>
                 ))}

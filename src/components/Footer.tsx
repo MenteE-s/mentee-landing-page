@@ -25,6 +25,15 @@ export function Footer() {
               that can be checked, and publish the method, the numbers and the
               failures.
             </p>
+            <address className="mt-5 text-[12px] not-italic leading-relaxed text-neutral-500">
+              <span className="font-medium text-neutral-900">
+                Registered office
+              </span>
+              <br />
+              182-184 High Street North, East Ham
+              <br />
+              London E6 2JA, United Kingdom
+            </address>
           </div>
           <div className="grid grid-cols-2 gap-8 text-[13px] sm:grid-cols-4">
             <div>
@@ -136,8 +145,28 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-black">
-                    Newsletter
+                  <a
+                    href="https://github.com/MenteE-s"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-black"
+                  >
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://huggingface.co/MenteEAI"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-black"
+                  >
+                    Hugging Face
+                  </a>
+                </li>
+                <li>
+                  <a href="/feed.xml" className="hover:text-black">
+                    RSS feed
                   </a>
                 </li>
               </ul>
@@ -148,18 +177,23 @@ export function Footer() {
           <p>© 2026 MenteE. All rights reserved.</p>
           <ul className="flex gap-6">
             <li>
-              <a href="/privacy" className="transition-colors hover:text-black">
+              <Link href="/privacy" className="transition-colors hover:text-black">
                 Privacy
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/terms" className="transition-colors hover:text-black">
+              <Link href="/terms" className="transition-colors hover:text-black">
                 Terms
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/cookies" className="transition-colors hover:text-black">
+              <Link href="/cookies" className="transition-colors hover:text-black">
                 Cookie Policy
+              </Link>
+            </li>
+            <li>
+              <a href="/feed.xml" className="transition-colors hover:text-black">
+                RSS
               </a>
             </li>
           </ul>

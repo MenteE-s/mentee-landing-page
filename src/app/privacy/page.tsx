@@ -2,18 +2,34 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy — MenteE",
-  description:
-    "MenteE privacy policy — how we collect, use, and protect your information.",
-};
+const TITLE = "Privacy Policy";
+const DESCRIPTION =
+  "MenteE AI privacy policy: what we collect, how we use it, who we share it with, and how to exercise your data rights.";
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({ path: "/privacy", title: TITLE, description: DESCRIPTION }),
+          breadcrumbSchema("/privacy", [
+            { name: "Home", path: "/" },
+            { name: TITLE, path: "/privacy" },
+          ]),
+        ]}
+      />
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto max-w-3xl px-6 pb-20 pt-20 md:pt-28">
           <Reveal>
             <p className="text-sm font-medium uppercase tracking-wide text-neutral-500">
@@ -35,7 +51,7 @@ export default function PrivacyPage() {
                 </h2>
                 <p>
                   MenteE (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;)
-                  operates the MenteE.ai website and related services (the
+                  operates the menteeai.org website and related services (the
                   &quot;Service&quot;). This Privacy Policy explains how we
                   collect, use, disclose, and safeguard your information when
                   you visit our website and use our services.
@@ -141,10 +157,10 @@ export default function PrivacyPage() {
                   correct, delete, or port your personal data. To exercise these
                   rights, contact us at{" "}
                   <a
-                    href="mailto:support@menteeai.org"
+                    href="mailto:syab@menteeai.org"
                     className="font-medium text-neutral-900 underline underline-offset-4 hover:no-underline"
                   >
-                    support@menteeai.org
+                    syab@menteeai.org
                   </a>
                   .
                 </p>
@@ -187,10 +203,10 @@ export default function PrivacyPage() {
                   If you have questions about this Privacy Policy, please
                   contact us at{" "}
                   <a
-                    href="mailto:support@menteeai.org"
+                    href="mailto:syab@menteeai.org"
                     className="font-medium text-neutral-900 underline underline-offset-4 hover:no-underline"
                   >
-                    support@menteeai.org
+                    syab@menteeai.org
                   </a>
                   .
                 </p>

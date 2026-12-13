@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 
 interface JobDetailProps {
   title: string;
@@ -23,38 +26,58 @@ export function JobDetail({
   niceToHave,
   slug,
 }: JobDetailProps) {
-  const shareUrl =
-    typeof window !== "undefined"
-      ? `${window.location.origin}/careers/${slug}`
-      : "";
+  const [copied, setCopied] = useState(false);
+
+  /** Computed on demand so server and client render the same markup. */
+  const shareUrl = () =>
+    `${window.location.origin}/careers/${slug}`;
 
   const handleShare = async () => {
+    const url = shareUrl();
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${title} — MenteE`,
-          text: `Check out this role at MenteE: ${title}`,
-          url: shareUrl,
+          title: `${title} — MenteE AI`,
+          text: `Check out this role at MenteE AI: ${title}`,
+          url,
         });
       } catch {
         // user cancelled
       }
     } else {
-      await navigator.clipboard.writeText(shareUrl);
-      alert("Link copied to clipboard");
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     }
   };
 
   const handleInvite = () => {
-    const subject = encodeURIComponent(`Job opportunity at MenteE: ${title}`);
+    const subject = encodeURIComponent(`Job opportunity at MenteE AI: ${title}`);
     const body = encodeURIComponent(
-      `Hey,\n\nI came across this role at MenteE and thought of you:\n\n${title} (${type}, ${location})\n\n${shareUrl}\n\nWorth checking out!`
+      `Hey,\n\nI came across this role at MenteE AI and thought of you:\n\n${title} (${type}, ${location})\n\n${shareUrl()}\n\nWorth checking out!`
     );
     window.open(`mailto:?subject=${subject}&body=${body}`, "_blank");
   };
 
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: `/careers/${slug}`,
+            title: `${title} at MenteE AI`,
+            description,
+          }),
+          breadcrumbSchema(`/careers/${slug}`, [
+            { name: "Home", path: "/" },
+            { name: "Careers", path: "/careers" },
+            { name: title, path: `/careers/${slug}` },
+          ]),
+        ]}
+      />
+      <p className="sr-only" aria-live="polite">
+        {copied ? "Link copied to clipboard" : ""}
+      </p>
       {/* Breadcrumb */}
       <div className="mx-auto max-w-3xl px-6 pt-6 text-sm text-neutral-400">
         <Link href="/careers" className="hover:text-black">

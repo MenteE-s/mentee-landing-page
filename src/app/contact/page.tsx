@@ -3,17 +3,25 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact — MenteE",
-  description:
-    "Get in touch with the MenteE team — hiring, support, partnerships, and general inquiries.",
-};
+const CONTACT_TITLE = "Contact MenteE AI";
+const CONTACT_DESCRIPTION =
+  "Contact the MenteE AI team for general inquiries, careers, support, or partnerships. Email us directly or send a message through the contact form.";
+
+export const metadata: Metadata = pageMetadata({
+  title: CONTACT_TITLE,
+  description: CONTACT_DESCRIPTION,
+  path: "/contact",
+});
 
 const contacts = [
   {
     t: "General inquiries",
-    email: "support@menteeai.org",
+    email: "syab@menteeai.org",
+    cc: "sania@menteeai.org",
     desc: "Questions about MenteE, our products, or how we can help your organization.",
   },
   {
@@ -24,7 +32,8 @@ const contacts = [
   },
   {
     t: "Support",
-    email: "support@menteeai.org",
+    email: "syab@menteeai.org",
+    cc: "sania@menteeai.org",
     desc: "Technical help, account issues, or product troubleshooting.",
   },
 ];
@@ -32,8 +41,22 @@ const contacts = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: "/contact",
+            title: CONTACT_TITLE,
+            description: CONTACT_DESCRIPTION,
+            type: "ContactPage",
+          }),
+          breadcrumbSchema("/contact", [
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+        ]}
+      />
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto max-w-6xl px-6 pb-20 pt-20 md:pt-28">
           <div className="grid gap-12 md:grid-cols-2">
             <Reveal>

@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Careers — MenteE",
-  description:
-    "Join MenteE. We are hiring across engineering, marketing, and advisory roles — all remote, all startup pace.",
-};
+const CAREERS_TITLE = "Careers at MenteE AI";
+const CAREERS_DESCRIPTION =
+  "Join MenteE AI. We are hiring across engineering, marketing, and advisory roles — all remote, all startup pace. Pakistan-based candidates are preferred.";
+
+export const metadata: Metadata = pageMetadata({
+  title: CAREERS_TITLE,
+  description: CAREERS_DESCRIPTION,
+  path: "/careers",
+});
 
 const openRoles = [
   {
@@ -55,8 +63,31 @@ const values = [
 export default function CareersPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: "/careers",
+            title: CAREERS_TITLE,
+            description: CAREERS_DESCRIPTION,
+            type: "CollectionPage",
+          }),
+          breadcrumbSchema("/careers", [
+            { name: "Home", path: "/" },
+            { name: "Careers", path: "/careers" },
+          ]),
+          itemListSchema(
+            "/careers",
+            "Open roles at MenteE AI",
+            openRoles.map((role) => ({
+              name: role.t,
+              path: `/careers/${role.slug}`,
+              description: role.d,
+            })),
+          ),
+        ]}
+      />
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto max-w-6xl px-6 pb-16 pt-20 md:pt-28">
           <Reveal>
             <p className="text-sm font-medium uppercase tracking-wide text-neutral-500">
@@ -111,12 +142,12 @@ export default function CareersPage() {
               <Reveal key={r.slug} delay={i * 0.06}>
                 <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <a
+                    <Link
                       href={`/careers/${r.slug}`}
                       className="text-lg font-semibold text-neutral-900 underline underline-offset-4 hover:no-underline"
                     >
                       {r.t}
-                    </a>
+                    </Link>
                     <p className="mt-1 text-sm text-neutral-500">{r.d}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-3 text-sm text-neutral-500">

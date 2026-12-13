@@ -1,19 +1,31 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  breadcrumbSchema,
+  faqPageSchema,
+  webPageSchema,
+} from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Support — MenteE",
-  description:
-    "Get help from the MenteE team — documentation, direct support, and resources for our platforms.",
-};
+const SUPPORT_TITLE = "Support";
+const SUPPORT_DESCRIPTION =
+  "Get help from the MenteE AI team: guides, direct technical support, and resources for MenteE SWE, mentee-embed, and RecruAI.";
+
+export const metadata: Metadata = pageMetadata({
+  title: SUPPORT_TITLE,
+  description: SUPPORT_DESCRIPTION,
+  path: "/support",
+});
 
 const channels = [
   {
     t: "Documentation",
     d: "Comprehensive guides, API references, and walkthroughs for every MenteE platform.",
-    href: "#",
+    href: "/research",
   },
   {
     t: "Technical Support",
@@ -23,12 +35,12 @@ const channels = [
   {
     t: "Status Page",
     d: "Real-time system status, incident history, and scheduled maintenance windows.",
-    href: "#",
+    href: null,
   },
   {
     t: "Community",
     d: "Connect with other MenteE users, share patterns, and learn from production use.",
-    href: "#",
+    href: "https://github.com/MenteE-s",
   },
 ];
 
@@ -54,8 +66,22 @@ const faqs = [
 export default function SupportPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: "/support",
+            title: SUPPORT_TITLE,
+            description: SUPPORT_DESCRIPTION,
+          }),
+          breadcrumbSchema("/support", [
+            { name: "Home", path: "/" },
+            { name: "Support", path: "/support" },
+          ]),
+          faqPageSchema("/support", faqs),
+        ]}
+      />
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto max-w-6xl px-6 pb-16 pt-20 md:pt-28">
           <Reveal>
             <p className="text-sm font-medium uppercase tracking-wide text-neutral-500">
@@ -74,22 +100,45 @@ export default function SupportPage() {
         <section className="border-y border-neutral-100 bg-neutral-50">
           <div className="mx-auto max-w-6xl px-6 py-20">
             <div className="grid gap-6 sm:grid-cols-2">
-              {channels.map((c, i) => (
-                <Reveal key={c.t} delay={i * 0.08}>
-                  <a
-                    href={c.href}
-                    className="group block h-full rounded-2xl border border-neutral-100 bg-white p-8 transition-colors hover:border-neutral-300"
-                  >
+              {channels.map((c, i) => {
+                const inner = (
+                  <>
                     <h3 className="text-lg font-semibold text-neutral-900">
                       {c.t}
                     </h3>
                     <p className="mt-2 text-sm text-neutral-600">{c.d}</p>
-                    <span className="mt-4 inline-block text-sm font-medium text-neutral-900 underline underline-offset-4 opacity-0 transition-opacity group-hover:opacity-100">
-                      Go to {c.t.toLowerCase()} →
-                    </span>
-                  </a>
-                </Reveal>
-              ))}
+                    {c.href && (
+                      <span className="mt-4 inline-block text-sm font-medium text-neutral-900 underline underline-offset-4 opacity-0 transition-opacity group-hover:opacity-100">
+                        Go to {c.t.toLowerCase()} →
+                      </span>
+                    )}
+                  </>
+                );
+                const className =
+                  "group block h-full rounded-2xl border border-neutral-100 bg-white p-8 transition-colors hover:border-neutral-300";
+                return (
+                  <Reveal key={c.t} delay={i * 0.08}>
+                    {c.href === null ? (
+                      <div className="h-full rounded-2xl border border-neutral-100 bg-white p-8">
+                        {inner}
+                      </div>
+                    ) : c.href.startsWith("http") ? (
+                      <a
+                        href={c.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={className}
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      <Link href={c.href} className={className}>
+                        {inner}
+                      </Link>
+                    )}
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -122,12 +171,12 @@ export default function SupportPage() {
                 Reach our team directly — we respond within one business day.
               </p>
               <div className="mt-6 flex justify-center">
-                <a
+                <Link
                   href="/contact"
                   className="rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white transition-transform hover:scale-105"
                 >
                   Contact support
-                </a>
+                </Link>
               </div>
             </Reveal>
           </div>

@@ -86,6 +86,8 @@ export function RecruAIPricing() {
       <div className="mt-10 flex justify-center">
         <div className="inline-flex rounded-full border border-neutral-200 bg-neutral-100 p-1">
           <button
+            type="button"
+            aria-pressed={userType === "individual"}
             onClick={() => setUserType("individual")}
             className={`rounded-full px-6 py-2.5 text-sm font-medium transition-all ${
               userType === "individual" ? "bg-neutral-900 text-white shadow-sm" : "text-neutral-600 hover:text-neutral-900"
@@ -94,6 +96,8 @@ export function RecruAIPricing() {
             Job Seekers
           </button>
           <button
+            type="button"
+            aria-pressed={userType === "organization"}
             onClick={() => setUserType("organization")}
             className={`rounded-full px-6 py-2.5 text-sm font-medium transition-all ${
               userType === "organization" ? "bg-neutral-900 text-white shadow-sm" : "text-neutral-600 hover:text-neutral-900"

@@ -1,8 +1,20 @@
+import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { PublicationCard } from "@/components/PublicationCard";
 import { CodeTabs } from "@/components/CodeTabs";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  breadcrumbSchema,
+  softwareSourceCodeSchema,
+  webPageSchema,
+} from "@/lib/schema";
+import { absoluteUrl } from "@/lib/site";
+
+const EMBED_TITLE = "mentee-embed Model Card: Multilingual Embeddings";
+const EMBED_DESCRIPTION =
+  "mentee-embed-v4, v3 and v1: open multilingual text embedding models for Arabic, English and Urdu, trained entirely from scratch. 41M params, 384-dim, Apache 2.0.";
 
 /* ── chart colours ───────────────────────────────────────── */
 const FONT = `'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
@@ -315,8 +327,38 @@ function MiraclChart() {
 export default function EmbedModelsPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: "/embed-models",
+            title: EMBED_TITLE,
+            description: EMBED_DESCRIPTION,
+            type: "TechArticle",
+            aboutId: `${absoluteUrl("/embed-models")}#software`,
+          }),
+          softwareSourceCodeSchema({
+            path: "/embed-models",
+            name: "mentee-embed",
+            description: EMBED_DESCRIPTION,
+            codeRepository: "https://github.com/MenteE-s/mentee-embeddings",
+            programmingLanguage: "Python",
+            license: "https://www.apache.org/licenses/LICENSE-2.0",
+            url: "https://huggingface.co/MenteEAI/mentee-embed-v4",
+            sameAs: [
+              "https://huggingface.co/MenteEAI/mentee-embed-v4",
+              "https://huggingface.co/MenteEAI/mentee-embed-v3",
+              "https://huggingface.co/MenteEAI/mentee-embed-v1",
+            ],
+            version: "v4",
+          }),
+          breadcrumbSchema("/embed-models", [
+            { name: "Home", path: "/" },
+            { name: "Embed models", path: "/embed-models" },
+          ]),
+        ]}
+      />
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
 
         {/* ── Hero / Model card header ─────────────────────── */}
         <section className="mx-auto max-w-3xl px-6 pb-10 pt-20 md:pt-28">
@@ -351,9 +393,9 @@ export default function EmbedModelsPage() {
               negatives), and{" "}
               <strong className="text-neutral-900">v4</strong> (mMARCO Arabic +
               full pipeline). Full benchmarks on the{" "}
-              <a href="/research" className="underline underline-offset-4 hover:text-neutral-900">
+              <Link href="/research" className="underline underline-offset-4 hover:text-neutral-900">
                 research page
-              </a>
+              </Link>
               .
             </p>
 
@@ -375,12 +417,12 @@ export default function EmbedModelsPage() {
               >
                 Source on GitHub
               </a>
-              <a
+              <Link
                 href="/research"
                 className="rounded-full border border-neutral-200 px-5 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-black"
               >
                 Full technical report
-              </a>
+              </Link>
             </div>
           </Reveal>
         </section>

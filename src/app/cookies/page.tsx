@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Cookie Policy — MenteE",
-  description:
-    "MenteE cookie policy — how we use cookies and similar technologies on our website.",
-};
+const TITLE = "Cookie Policy";
+const DESCRIPTION =
+  "MenteE AI cookie policy: the cookies we use, what they do, how to manage them in your browser, and how to contact us.";
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: "/cookies",
+});
 
 const cookies = [
   {
@@ -35,8 +42,17 @@ const cookies = [
 export default function CookiesPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({ path: "/cookies", title: TITLE, description: DESCRIPTION }),
+          breadcrumbSchema("/cookies", [
+            { name: "Home", path: "/" },
+            { name: TITLE, path: "/cookies" },
+          ]),
+        ]}
+      />
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto max-w-3xl px-6 pb-20 pt-20 md:pt-28">
           <Reveal>
             <p className="text-sm font-medium uppercase tracking-wide text-neutral-500">
@@ -169,10 +185,10 @@ export default function CookiesPage() {
                 <p>
                   Questions about our use of cookies? Contact us at{" "}
                   <a
-                    href="mailto:support@menteeai.org"
+                    href="mailto:syab@menteeai.org"
                     className="font-medium text-neutral-900 underline underline-offset-4 hover:no-underline"
                   >
-                    support@menteeai.org
+                    syab@menteeai.org
                   </a>
                   .
                 </p>

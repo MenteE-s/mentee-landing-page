@@ -36,7 +36,7 @@ export function RecruAIHero() {
           transition={{ duration: 0.7, delay: 0.08 }}
           className="mx-auto mt-8 max-w-4xl text-5xl font-black leading-[0.95] tracking-tight sm:text-6xl lg:text-[5.5rem]"
         >
-          Find Your Perfect Job
+          Find Your Perfect Job{" "}
           <br />
           <span className="text-neutral-400">with AI Matching</span>
         </motion.h1>

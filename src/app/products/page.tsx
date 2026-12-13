@@ -2,12 +2,23 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  breadcrumbSchema,
+  itemListSchema,
+  webPageSchema,
+} from "@/lib/schema";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Products — MenteE — RecruAI, Embed, Code 3B, SWE",
-  description:
-    "MenteE builds production AI platforms and open models: RecruAI (AI hiring and interview platform for Pakistan and the Gulf), MenteE Embed (multilingual embeddings), MenteE Code 3B (coding model trained on agent trajectories), and MenteE SWE (autonomous coding agent).",
+const PRODUCTS_TITLE = "Products: RecruAI, mentee-embed, MenteE SWE";
+const PRODUCTS_DESCRIPTION =
+  "MenteE builds production AI platforms and open models: RecruAI for AI hiring, mentee-embed for multilingual embeddings, MenteE Code 3B, and the MenteE SWE agent.";
+
+export const metadata: Metadata = pageMetadata({
+  title: PRODUCTS_TITLE,
+  description: PRODUCTS_DESCRIPTION,
+  path: "/products",
   keywords: [
     "RecruAI", "MenteE products", "AI hiring platform", "AI interview platform",
     "job portal Pakistan", "Gulf jobs UAE Saudi Qatar Kuwait Bahrain", "MenteE Embed",
@@ -16,13 +27,7 @@ export const metadata: Metadata = {
     "Think While You Speak", "adaptive computation", "test-time compute",
     "recruitment automation", "ATS scoring", "CV optimization AI",
   ],
-  alternates: { canonical: "https://menteeai.org/products" },
-  openGraph: {
-    title: "MenteE Products — RecruAI, Embed, Code 3B, SWE",
-    description: "AI hiring, multilingual embeddings, coding models, autonomous coding — built by MenteE.",
-    url: "https://menteeai.org/products",
-  },
-};
+});
 
 const products = [
   {
@@ -41,7 +46,7 @@ const products = [
   {
     label: "MenteE Code 3B",
     tag: "v1",
-    href: "/research?model=code3b",
+    href: "/research/mentee-code-3b",
     hrefLabel: "Read the report",
     d: "A 3B coding-agent model fine-tuned on 53,567 execution-verified agent trajectories. Trained for $0.13 on one RTX 5090, with the HumanEval regression published on purpose alongside the root cause and the v2 fix. GGUF builds included. Apache 2.0.",
     stats: [
@@ -95,8 +100,31 @@ const products = [
 export default function ProductsPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: "/products",
+            title: PRODUCTS_TITLE,
+            description: PRODUCTS_DESCRIPTION,
+            type: "CollectionPage",
+          }),
+          breadcrumbSchema("/products", [
+            { name: "Home", path: "/" },
+            { name: "Products", path: "/products" },
+          ]),
+          itemListSchema(
+            "/products",
+            "MenteE products and open models",
+            products.map((product) => ({
+              name: product.label,
+              path: product.href.split("?")[0],
+              description: product.d,
+            })),
+          ),
+        ]}
+      />
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto max-w-6xl px-6 pb-8 pt-20 md:pt-28">
           <Reveal>
             <p className="text-sm font-medium uppercase tracking-wide text-neutral-500">
@@ -178,12 +206,12 @@ export default function ProductsPage() {
                 Want to see our platforms in action?
               </h2>
               <div className="mt-6 flex justify-center">
-                <a
+                <Link
                   href="/contact"
                   className="rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white transition-transform hover:scale-105"
                 >
                   Get in touch
-                </a>
+                </Link>
               </div>
             </Reveal>
           </div>

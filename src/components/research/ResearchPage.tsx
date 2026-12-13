@@ -33,6 +33,17 @@ import {
 } from "./Code3bChapter";
 import { Roadmap } from "./Roadmap";
 import { Reproduction } from "./Reproduction";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  breadcrumbSchema,
+  scholarlyArticleSchema,
+  webPageSchema,
+} from "@/lib/schema";
+import {
+  RESEARCH_PAGE_DESCRIPTION,
+  RESEARCH_PAGE_TITLE,
+  publications,
+} from "@/lib/publications";
 
 const chapterMeta: Record<ModelId, { version: string; label: string }> = {
   acp: { version: "New preprint", label: "Think While You Speak — Adaptive Cognitive Processing" },
@@ -175,13 +186,41 @@ export function ResearchPage() {
 
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: "/research",
+            title: RESEARCH_PAGE_TITLE,
+            description: RESEARCH_PAGE_DESCRIPTION,
+            type: "CollectionPage",
+          }),
+          breadcrumbSchema("/research", [
+            { name: "Home", path: "/" },
+            { name: "Research", path: "/research" },
+          ]),
+          ...publications.map((publication) =>
+            scholarlyArticleSchema({
+              slug: publication.slug,
+              title: publication.title,
+              description: publication.description,
+              authors: publication.authors,
+              datePublished: publication.datePublished,
+              doi: publication.doi,
+              url: publication.url,
+              publisher: publication.publisher,
+              inLanguage: publication.inLanguage,
+              pagePath: publication.pagePath,
+            }),
+          ),
+        ]}
+      />
       <ReadingProgress />
       <Navbar />
 
       {/* Mobile sticky header — full width, outside flex */}
       <ResearchMobileHeader {...tocProps} />
 
-      <main className="flex-1 bg-neutral-50/50">
+      <main id="main-content" className="flex-1 bg-neutral-50/50">
         <div className="mx-auto max-w-[1400px] px-4 pb-20 pt-4 lg:pt-28">
           <div className="flex gap-6 lg:gap-8">
             {/* Desktop sidebar — hidden below lg */}

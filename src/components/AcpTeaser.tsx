@@ -89,7 +89,7 @@ export function AcpTeaser() {
 
       <Reveal delay={0.24}>
         <Link
-          href="/research?model=code3b"
+          href="/research/mentee-code-3b"
           className="group mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-neutral-200 bg-white px-5 py-4 text-sm transition-colors hover:border-neutral-400"
         >
           <span className="rounded-full border border-neutral-300 px-2.5 py-0.5 text-xs font-medium text-neutral-600">
