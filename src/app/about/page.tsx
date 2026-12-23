@@ -75,6 +75,24 @@ export default function AboutPage() {
               research collaboration, and strategic partnerships to help turn
               this vision into reality.
             </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="https://www.linkedin.com/in/syedsyab/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-neutral-200 px-5 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-black"
+              >
+                Founder on LinkedIn
+              </a>
+              <a
+                href="https://www.linkedin.com/company/menteeai"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-neutral-200 px-5 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-black"
+              >
+                MenteE on LinkedIn
+              </a>
+            </div>
           </Reveal>
         </section>
 
