@@ -33,6 +33,16 @@ export function Footer() {
               182-184 High Street North, East Ham
               <br />
               London E6 2JA, United Kingdom
+              <br />
+              Registered in England &amp; Wales · Company No.{" "}
+              <a
+                href="https://find-and-update.company-information.service.gov.uk/company/17633866"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 transition-colors hover:text-black"
+              >
+                17633866
+              </a>
             </address>
           </div>
           <div className="grid grid-cols-2 gap-8 text-[13px] sm:grid-cols-4">
